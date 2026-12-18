@@ -5,7 +5,7 @@ data_folder: /data/store
 energy: 1000000000.0
 simulators:
 - type: pyaml.lattice.simulator
-  lattice: ${path:../../../../lattice/fodo_1gev_6d.json}
+  lattice: $path(../../../../lattice/fodo_1gev_6d.json)
   name: design
   linker:
     type: pyaml.lattice.attribute_linker
@@ -14,7 +14,7 @@ controls:
 - type: tango.pyaml.controlsystem
   name: live
   tango_host: 127.0.0.1:10000
-  catalog: ${include:fodo_1gev_6d_pyaml_catalogs.yaml}
+  catalog: $include(fodo_1gev_6d_pyaml_catalogs.yaml)
 arrays:
 - type: pyaml.arrays.element
   name: Cell1
@@ -1007,7 +1007,7 @@ devices:
   name: DEFAULT_TUNE_CORRECTION
   quad_array_name: QForTune
   betatron_tune_name: BETATRON_TUNE
-  response_matrix: ${path:../../trm.json}
+  response_matrix: $path(../../trm.json)
 - type: pyaml.tuning_tools.tune_response_matrix
   name: DEFAULT_TUNE_RESPONSE_MATRIX
   quad_array_name: QForTune
@@ -1041,4 +1041,4 @@ devices:
   hcorr_array_name: HCorr
   vcorr_array_name: VCorr
   singular_values: 16
-  response_matrix: ${path:../../orm.json}
+  response_matrix: $path(../../orm.json)
